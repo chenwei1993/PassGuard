@@ -571,5 +571,6 @@
   "settings.update.release": "发布页",
   "settings.update.auto": "自动检查更新",
   "settings.update.autoDesc": "启动时访问 GitHub Releases 检查新版本；不会上传密码、保险库或任何个人数据。",
-  "update.toastAvailable": "发现新版本 v{version}，可在 设置 → 关于 中更新"
+  "update.toastAvailable": "发现新版本 v{version}，可在 设置 → 关于 中更新",
+  "vault.sortBy": "排序方式"
 }

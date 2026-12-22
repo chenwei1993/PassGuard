@@ -571,5 +571,6 @@
   "settings.update.release": "Release page",
   "settings.update.auto": "Check for updates automatically",
   "settings.update.autoDesc": "Ask GitHub Releases for a new version at startup. Passwords, the vault and personal data are never sent.",
-  "update.toastAvailable": "Version {version} is available. Update it in Settings → About."
+  "update.toastAvailable": "Version {version} is available. Update it in Settings → About.",
+  "vault.sortBy": "Sort by"
 }

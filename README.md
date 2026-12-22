@@ -27,7 +27,7 @@ npm run build    # 生成 build/windows-amd64/PassGuard.exe 与安装包
 构建产物：
 
 - `build/windows-amd64/PassGuard.exe`
-- `build/windows-amd64/passguard-setup-2.4.2-amd64.exe`
+- `build/windows-amd64/passguard-setup-2.4.3-amd64.exe`
 
 ## 发布新版本
 

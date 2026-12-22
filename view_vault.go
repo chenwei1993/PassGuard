@@ -241,23 +241,57 @@ func (a *App) vaultListToolbar(c *ui.Context, list []Entry) {
 		count = a.tf("vault.showingRange", map[string]any{"n": len(list), "total": len(a.entries)})
 	}
 	ui.Row(c).Padding(20, 20, 10).AlignItems(ui.Center).Gap(12).Children(func() {
-		sort := a.toolbarButton(c, "arrow-up-down", a.sortLabel(a.sort), true)
-		if sort.Clicked() {
-			order := []string{"recent", "name", "strength"}
-			next := 0
-			for i, v := range order {
-				if v == a.sort {
-					next = (i + 1) % len(order)
-				}
-			}
-			a.sort = order[next]
-		}
+		a.sortSelect(c)
 		filter := a.toolbarButton(c, "funnel", a.t("vault.filter"), false)
 		if filter.Clicked() {
 			a.toast(a.t("vault.filtersComingSoon"))
 		}
 		ui.Spacer(c)
 		ui.Text(c, count).FontSize(t.FontSize * 0.9286).TextColor(t.TextMuted)
+	})
+}
+
+// sortSelect is the drop-down that chooses how the vault is ordered. The
+// choice is written to a.sort directly, so the list re-sorts at once
+// instead of cycling through an order on every click.
+func (a *App) sortSelect(c *ui.Context) {
+	t := c.Theme()
+	sel := ui.SelectBase(c, &a.sort)
+	b := sel.Trigger
+	b.Padding(7, 12).Gap(6).Radius(10).Background(t.Surface).Border(1, t.Border).AlignItems(ui.Center).Cursor(ui.CursorPointer).MinWidth(112)
+	b.Label(a.t("vault.sortBy"))
+	b.Tooltip(a.t("vault.sortBy"))
+	if b.Hovered() || sel.Open() {
+		b.Border(1, t.Accent)
+	}
+	b.Children(func() {
+		ui.Icon(c, icon("arrow-up-down")).FontSize(14).TextColor(t.TextMuted)
+		ui.Text(c, a.sortLabel(a.sort)).FontSize(t.FontSize * 0.9286).TextColor(t.Text).SingleLine()
+		ui.Icon(c, icon("chevron-down")).FontSize(13).TextColor(t.TextMuted)
+	})
+	sel.Popup(func(panel ui.Element) {
+		panel.Margin(4, 0, 0, 0).Padding(4).Gap(2).Radius(t.Radius+2).Background(t.Background).Border(1, t.Border).Shadow(0, 6, 20, 0, ui.RGBA(0, 0, 0, 0.18))
+		for _, key := range []string{"recent", "name", "strength"} {
+			selected := key == a.sort
+			item := sel.Item(key).Padding(8, 10).Gap(8).Radius(t.Radius).AlignItems(ui.Center).Cursor(ui.CursorPointer)
+			fg := t.Text
+			iconCol := t.Text
+			switch {
+			case item.Highlighted():
+				item.Background(t.Accent)
+				fg = t.AccentText
+				iconCol = t.AccentText
+			case selected:
+				item.Background(a.surface2())
+				iconCol = t.Accent
+			}
+			item.Children(func() {
+				ui.Text(c, a.sortLabel(key)).FontSize(t.FontSize * 0.9286).TextColor(fg).Grow(1).SingleLine()
+				if selected {
+					ui.Icon(c, icon("check")).FontSize(14).TextColor(iconCol)
+				}
+			})
+		}
 	})
 }
 
